@@ -1,0 +1,29 @@
+plugins {
+    id 'application'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // JUnit for testing
+    testImplementation 'junit:junit:4.13.2'
+
+    // Guava library
+    implementation 'com.google.guava:guava:32.1.2-jre'
+
+    // MySQL Connector/J
+    implementation 'mysql:mysql-connector-java:8.0.33'
+}
+
+application {
+    mainClass = 'cafe.CafeApp'
+}
+
+shadowJar {
+    archiveBaseName.set('cafe-app')
+    archiveClassifier.set('')
+    archiveVersion.set('')
+}
